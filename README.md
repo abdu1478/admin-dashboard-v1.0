@@ -1,136 +1,69 @@
 # Admin Dashboard
 
-An interactive and responsive Admin Dashboard built with **React + TypeScript + Tailwind CSS + shadcn/ui** for the frontend and **Node.js + Express + MongoDB** for the backend. This dashboard helps administrators manage billing, user data, and system insights with ease. **Supabase** is integrated for seamless and secure authentication.
+A responsive admin dashboard built with **React, TypeScript, Tailwind CSS and shadcn/ui**, with a small **Node.js, Express and MongoDB** API. Sign-in is handled by **Supabase**.
 
----
+## What it does
 
-## 🔧 Tech Stack
+- Email sign-up, sign-in and password reset with Supabase
+- Dashboard and profile pages that need a signed-in session
+- Billing page: invoices loaded from the API, search by customer, filter by status, revenue and overdue totals, and a revenue chart
+- Analytics and sales views with charts, using sample data
+- Light and dark themes, responsive layout
 
-### Frontend:
-- React + TypeScript
-- Tailwind CSS
-- shadcn/ui
-- Recharts (for data visualization)
-- Vite (for fast development)
-- Supabase (Authentication)
+## Not finished yet
 
-### Backend:
-- Node.js
-- Express.js
-- MongoDB (Mongoose ODM)
-- RESTful API structure
-- JWT-based authentication (server-side)
+- The "New Invoice" dialog has no form fields and does not save
+- There is no role-based access: a user's role is stored but not checked
+- The API endpoints do not check who is calling, so run it locally only
 
----
+## Tech stack
 
-## ✨ Features
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui, Recharts, Supabase Auth
+- **Backend:** Node.js, Express, TypeScript, MongoDB (Mongoose)
 
-- 💳 Billing Page with:
-  - Searchable and filterable invoice list
-  - Invoice summary cards (Revenue, Outstanding, Overdue)
-  - Revenue trend chart (Recharts)
-  - Invoice creation modal
-  - Pagination and responsive table
-- 🔐 Secure login and role-based access (Supabase)
-- 📊 Dashboard analytics and data charts
-- 📁 Modular file structure for scalability
-- 🌓 Light/Dark mode support
-
----
-
-## 📁 Folder Structure
+## Project structure
 
 ```
-admin-dashboard/
-│
-├── client/               # Frontend (React)
-│   ├── src/
-│   │   ├── assets/
-│   │   ├── Components/
-│   │   ├── config/
-│   │   ├── data/
-│   │   ├── Helper/
-│   │   ├── hooks/
-│   │   ├── lib/
-│   │   ├── pages/
-│   └── index.html
-│
-├── server/               # Backend (Node.js)
-│   ├── src/
-│   │   ├── Models/
-│   │__ ├── Server.ts
-│   
-│
-└── README.md
+src/            Frontend (pages, components, hooks, sample data)
+backend/src/    API server and Mongoose models
 ```
 
----
-
-## 🚀 Getting Started
-
-### 1. Clone the Repo
+## Getting started
 
 ```bash
-git https://github.com/abdu1478/admin-dashboard-v1.0.git
-cd admin-dashboard
+git clone https://github.com/abdu1478/admin-dashboard-v1.0.git
+cd admin-dashboard-v1.0
 ```
 
-### 2. Setup Backend
+Backend (create `backend/.env` first):
+
+```
+PORT=5000
+MONGO_URI=your_mongodb_connection_string
+```
 
 ```bash
 cd backend
 npm install
-cp .env.example .env  # Configure your MongoDB URI and JWT secret
 npm run dev
 ```
 
-### 3. Setup Frontend
+Frontend, in a second terminal from the project root (create `.env` first):
+
+```
+VITE_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+VITE_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+```
 
 ```bash
 npm install
 npm run dev
 ```
 
----
+## License
 
-## 📦 Environment Variables
+MIT
 
-Make sure to set the following in your backend `.env` file:
+## Contact
 
-```
-PORT=5000
-MONGO_URI=mongodb+srv://<username>:<password>@cluster.mongodb.net/db
-JWT_SECRET=your_jwt_secret_key
-```
-
-For Supabase authentication, also configure your frontend environment variables (e.g. in `.env`):
-
-```
-VITE_SUPABASE_URL=https://your-project.supabase.co
-VITE_SUPABASE_ANON_KEY=your-anon-key
-```
-
----
-
-## 📌 Future Enhancements
-
-- Add invoice export/download (PDF, Excel)
-- Email notifications for due invoices
-- Admin analytics for user behavior
-- Role and permission management UI
-
----
-
-## 🛡️ License
-
-This project is licensed under the MIT License.
-
----
-
-## 💬 Contact
-
-- Developer: Abdurahman Seid
-- Email: abduseid8@yahoo.com
-- Phone: +251974525193
-
-
+Abdurahman Seid: abduseid1478@gmail.com
